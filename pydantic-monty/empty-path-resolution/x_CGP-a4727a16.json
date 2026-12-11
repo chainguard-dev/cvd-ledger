@@ -1,0 +1,52 @@
+{
+ "schema_version": "1.9.3",
+ "id": "x_CGP-a4727a16",
+ "modified": "2026-12-11T21:33:45Z",
+ "summary": "Empty paths resolve to the working directory",
+ "details": "An empty string passed to a filesystem operation could reach a mount or host callback and be interpreted as the working directory. This could direct an operation at an unintended location. Monty 1.5.0 handles empty paths inside the sandbox using CPython’s filesystem semantics. Chainguard confirmed the issue on version 1.0.0. The full affected range is unverified.",
+ "affected": [
+  {
+   "package": {
+    "ecosystem": "PyPI",
+    "name": "pydantic-monty",
+    "purl": "pkg:pypi/pydantic-monty"
+   },
+   "versions": [
+    "1.0.0"
+   ]
+  }
+ ],
+ "references": [
+  {
+   "type": "FIX",
+   "url": "https://github.com/pydantic/monty/pull/1190"
+  },
+  {
+   "type": "WEB",
+   "url": "https://github.com/pydantic/monty/releases/tag/v1.5.0"
+  },
+  {
+   "type": "ARTICLE",
+   "url": "https://www.chainguard.dev/unchained/inside-pydantic-montys-1-5-0-1-7-0-releases-14-hardening-fixes-from-chainguards-frontier-harness"
+  }
+ ],
+ "credits": [
+  {
+   "name": "Chainguard",
+   "type": "FINDER"
+  }
+ ],
+ "database_specific": {
+  "discovery": {
+   "tool": "Chainguard Harness",
+   "recorded_at": "2026-09-25T22:56:31Z"
+  },
+  "classification": "vulnerability",
+  "fixed_versions": [
+   "1.5.0"
+  ],
+  "cwe_ids": [
+   "CWE-1286"
+  ]
+ }
+}
