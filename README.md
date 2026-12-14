@@ -1,6 +1,6 @@
 # cvd-ledger
 
-A public record of vulnerabilities that Chainguard's own security research has found in open source and third-party software, published after coordinated disclosure.
+This ledger publishes selected findings from Chainguard's own security research in open source and third-party software after coordinated disclosure. Chainguard may have reviewed projects or versions that do not appear here.
 
 Each entry is a finding that is already public and has a shipped fix. It contains the full research report, with only private details redacted, and the dates that show when we found and reported it.
 
@@ -10,20 +10,18 @@ This ledger holds **Chainguard's own research findings** only.
 
 It does not contain:
 
-- Findings from scans Chainguard runs for customers, including the Guardener optional feature that customers buy. Those findings are confidential to the customer.
-- Findings that members of Athena submit to Chainguard, even after they are public. Athena's public disclosures are in [chainguard-dev/athena](https://github.com/chainguard-dev/athena).
+- Customer scan findings, which are confidential.
+- Findings submitted by Athena members. See [chainguard-dev/athena](https://github.com/chainguard-dev/athena) for Athena's public disclosures.
 
 Every disclosure is subject to Chainguard's [Coordinated Vulnerability Handling Policy](https://www.chainguard.dev/legal/coordinated-vulnerability-handling-policy).
 
-## When a finding is published
+## Publishing guidelines
 
 An entry is added only when all of these are true:
 
 1. The finding comes from Chainguard's own research.
 2. The vulnerability is public and the upstream project has shipped a fix.
 3. Chainguard Product Security has reviewed the full report and approved any redactions.
-
-The ledger is curated. It is a selection of findings, not every one we have reported, so the absence of a project or version here says nothing about whether we have looked at it.
 
 ## What each entry contains
 
@@ -41,7 +39,7 @@ Two to three sentences at the top: what the bug is, who is affected, and what to
 | GHSA | The GitHub Security Advisory ID, if one exists. |
 | CGP | The Chainguard identifier for the finding. |
 | Severity | The rating and the CVSS vector string, with the CVSS version named. |
-| Found by | The model and research tooling that found the finding. A finding reflects the tooling of its date, not of today. |
+| Discovery method | The model and research tooling used at the time of discovery. |
 | Discovery status | `First reporter` or `Independently found`. See [Discovery status and credit](#discovery-status-and-credit). |
 | Chainguard image | A link to the matching image in the [Chainguard Containers directory](https://images.chainguard.dev/), where one exists. |
 
