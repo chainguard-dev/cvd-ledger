@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.9.3",
+  "id": "x_CGP-baddie-e222231b",
+  "modified": "2026-12-17T19:20:39Z",
+  "aliases": [
+    "CVE-2026-114938"
+  ],
+  "summary": "Java4Shell in the OpenJDK Base64 decoder",
+  "details": "Malformed Base64 input can cause a heap buffer overrun in HotSpot's AVX-512 VBMI decoder on affected x86-64 systems. Applications that decode untrusted input can crash, expose memory, or allow remote code execution. Install the November 2026 security update or a subsequent fixed build from your JDK vendor.",
+  "severity": [
+    {
+      "type": "CVSS_V3",
+      "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Albert Yang",
+      "type": "REPORTER"
+    },
+    {
+      "name": "Quang Luong (Calif)",
+      "type": "REPORTER"
+    },
+    {
+      "name": "Hyunwoo Kim",
+      "type": "REPORTER"
+    },
+    {
+      "name": "Chainguard",
+      "type": "REPORTER"
+    }
+  ],
+  "database_specific": {
+    "discovery": {
+      "tool": "Chainguard's vulnerability harness",
+      "found": "2026-11-13",
+      "status": "Independently found"
+    },
+    "upstream_disclosed": "2026-11-17",
+    "fix_shipped": "2026-11-17",
+    "severity_source": "Oracle November 2026 Critical Security Patch Update",
+    "cwe_ids": [
+      "CWE-122"
+    ],
+    "fixed_versions": [
+      "17.0.21.1",
+      "21.0.13.1",
+      "25.0.5.1",
+      "27.0.1.1"
+    ]
+  },
+  "references": [
+    {
+      "type": "ADVISORY",
+      "url": "https://www.oracle.com/security-alerts/cspunov2026.html"
+    },
+    {
+      "type": "FIX",
+      "url": "https://github.com/openjdk/jdk/commit/5177a70b385c16f26ede191fdac7aaba0bed0f8b"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://github.com/openjdk/jdk/pull/32781"
+    },
+    {
+      "type": "ARTICLE",
+      "url": "https://www.chainguard.dev/unchained/java4shell-how-a-malformed-base64-string-breaks-the-jvm-on-avx-512"
+    }
+  ]
+}
