@@ -2,7 +2,7 @@
 
 This ledger publishes selected findings from Chainguard's own security research in open source and third-party software after coordinated disclosure. Chainguard may have reviewed projects or versions that do not appear here.
 
-Each entry is a finding that is already public and has a shipped fix. It contains the full research report, with only private details redacted, and the dates that show when we found and reported it.
+Each entry documents a public finding with a shipped fix. It consists of a Markdown summary and an OSV JSON record.
 
 ## Scope
 
@@ -21,7 +21,7 @@ An entry is added only when all of these are true:
 
 1. The finding comes from Chainguard's own research.
 2. The vulnerability is public and the upstream project has shipped a fix.
-3. Chainguard Product Security has reviewed the full report and approved any redactions.
+3. Chainguard Product Security has reviewed the source research report and approved any redactions in the public entry.
 
 ## What each entry contains
 
@@ -55,15 +55,6 @@ Each entry records four dates:
 | Reported | When we reported it to the upstream maintainers. |
 | Upstream disclosed | When the upstream project published the vulnerability. |
 | Fix shipped | When the upstream project released a version that contains the fix. |
-
-### Report
-
-The full research report, kept as close as possible to its original form, with only details that must stay private redacted:
-
-- **Root cause:** the defect in the code and why it is exploitable.
-- **Attack path:** what an attacker needs and how they reach the vulnerable code.
-- **Reproduction steps:** how to confirm the vulnerability on an affected version.
-- **Fix:** what the upstream fix changes.
 
 ### Links
 
