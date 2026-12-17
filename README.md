@@ -27,9 +27,11 @@ An entry is added only when all of these are true:
 
 ### Summary
 
-Two to three sentences at the top: what the bug is, who is affected, and what to upgrade to.
+The `summary.md` file opens with two to three sentences explaining what the bug is, who is affected, and what to upgrade to.
 
 ### Metadata
+
+The OSV JSON file provides a machine-readable vulnerability record. Each entry documents the following metadata.
 
 | Field | Meaning |
 |---|---|
@@ -80,17 +82,17 @@ When we were the first to report a finding, the entry is marked `First reporter`
 ## Layout
 
 ```
-findings/
-  CGP-<id>/
-    README.md
-  ...
+<project>/
+  <finding-slug>/
+    summary.md
+    <record-id>.json
 ```
 
-Each finding has its own directory under `findings/`, named by its Chainguard identifier (CGP). The entry is the directory's `README.md`, so GitHub shows it when you open the directory.
+Findings are grouped by project at the repository root. Each finding has a short, descriptive directory name and contains a Markdown summary and an OSV JSON record named for its record ID.
 
 ## Reporting a vulnerability
 
-To report a vulnerability in a Chainguard product, follow the [Coordinated Vulnerability Handling Policy](https://www.chainguard.dev/legal/coordinated-vulnerability-handling-policy). Do not put vulnerability details in an issue or pull request on this repository.
+To report a vulnerability in a Chainguard product, follow the [Inbound Vulnerability Disclosure Policy](https://www.chainguard.dev/legal/security-inbound-vulnerability-disclosure-policy). Do not put vulnerability details in an issue or pull request on this repository.
 
 ## Corrections
 
