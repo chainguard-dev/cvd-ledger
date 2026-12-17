@@ -1,5 +1,9 @@
 # Pool workers lack a default recycling limit
 
+## Risk to you
+
+If you run a long-lived Monty worker pool and a worker leaks memory or other resources, older defaults let the same worker keep serving requests as the leak accumulates. That can degrade service over time. Monty 1.5.0 or later recycles workers after 1,000 checkouts by default, which limits resource buildup across successive checkouts.
+
 ## What we found
 
 By default, Monty workers could serve checkouts for the entire lifetime of a pool. A slow leak could accumulate in the same worker. Monty 1.5.0 defaults to recycling workers after 1,000 checkouts as a defense-in-depth measure.

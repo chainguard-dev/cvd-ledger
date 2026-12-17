@@ -2,7 +2,7 @@
 
 ## Risk to you
 
-PHP servers running affected CGI, FPM, or LiteSpeed builds can run out of disk space or inodes when failed requests leave temporary files behind. Upgrade to the fixed release for your PHP branch: 8.2.37, 8.3.38, 8.4.29, 8.5.14, or 8.6.1.
+If you serve requests with an affected PHP CGI, FPM, or LiteSpeed build, repeated request failures can leave temporary files behind until the server runs out of disk space or inodes. This can affect other services that share the same filesystem. Upgrade to 8.2.37, 8.3.38, 8.4.29, 8.5.14, or 8.6.1, depending on your PHP branch.
 
 ## What upstream fixed
 

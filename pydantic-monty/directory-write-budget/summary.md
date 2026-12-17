@@ -1,5 +1,9 @@
 # Directory creation bypasses the mount budget
 
+## Risk to you
+
+If your sandbox gives untrusted code access to a writable mount, a configured write budget can still leave directory creation unmetered on affected versions. Excess directory creation can consume filesystem resources and disrupt other workloads on the same filesystem. Upgrade to Monty 1.5.0 or later.
+
 ## What we found
 
 When a mount had a write budget configured, Monty charged file writes against it but allowed new directories to consume filesystem resources outside that budget. Monty 1.5.0 checks the budget before creating directories and charges for each directory created.

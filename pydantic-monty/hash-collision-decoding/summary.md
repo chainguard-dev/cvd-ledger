@@ -1,5 +1,9 @@
 # Hash collisions stall host decoding
 
+## Risk to you
+
+If your Python service decodes dictionaries or sets returned by untrusted Monty code, decoding can hold the global interpreter lock long enough to delay unrelated work in the same process. Upgrade to Monty 1.7.0 or later to limit decoding work caused by hash collisions.
+
 ## What we found
 
 Decoding sandboxed dictionaries or sets could take disproportionately long when their keys collided in the host runtime. In Python, this could hold the global interpreter lock and delay other work in the host process. Monty 1.7.0 limits the work spent resolving collisions.

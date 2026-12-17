@@ -1,5 +1,9 @@
 # Host memory growth during namedtuple decoding
 
+## Risk to you
+
+If your Python host decodes namedtuples returned by untrusted Monty code, the host can allocate memory outside the sandbox budget. If that memory is exhausted, requests sharing the host process can fail. Upgrade to Monty 1.7.0 or later.
+
 ## What we found
 
 Monty’s Python host decoder allocated a separate Python class for each distinct namedtuple type it decoded. The allocations occurred outside the sandbox’s memory budget and could exhaust host memory. Monty 1.7.0 uses a shared `MontyNamedTuple` class.

@@ -1,5 +1,9 @@
 # Unbounded virtual file memory
 
+## Risk to you
+
+If you expose writable in-memory files to untrusted Monty code, the sandbox's memory limit does not bound all of the host memory those files can consume on affected versions. Host memory exhaustion can take your service offline. Upgrade to Monty 1.5.0 or later for a shared byte limit on virtual file contents.
+
 ## What we found
 
 Sandboxed code with access to writable virtual files could exhaust host memory even when the sandbox had a memory limit. That could make the host service unavailable. Chainguard rated the finding High. Monty 1.5.0 added a shared byte limit for in-memory file contents.

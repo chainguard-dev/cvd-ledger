@@ -1,5 +1,9 @@
 # Result conversion exposes host exceptions
 
+## Risk to you
+
+If your Python service relies on catching `MontyError` when converting sandbox results, a conversion failure can escape that handler. A host traceback can expose internal paths if your service returns it to callers. Upgrade to Monty 1.5.0 or later so conversion failures use the normal Monty error interface.
+
 ## What we found
 
 A sandbox result the Python host could not convert could raise a raw host exception, exposing a traceback and bypassing handlers for `MontyError`. Monty 1.5.0 reports conversion failures through `MontyRuntimeError`, so callers can handle them through Monty’s normal error interface.

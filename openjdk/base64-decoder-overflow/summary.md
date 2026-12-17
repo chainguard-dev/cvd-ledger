@@ -2,7 +2,7 @@
 
 ## Risk to you
 
-Java applications that decode untrusted Base64 on affected x86-64 hosts can crash, expose process memory, or allow code execution. The vulnerable HotSpot path runs on CPUs with AVX-512 VBMI. Upgrade to a patched build from your JDK vendor, such as OpenJDK 17.0.21.1, 21.0.13.1, 25.0.5.1, or 27.0.1.1.
+If your Java application decodes untrusted Base64 on an affected x86-64 system with AVX-512 VBMI, malformed input can crash the JVM, expose process memory, or allow code execution. Install your JDK vendor's November 2026 security update or a later fixed build. The fixed OpenJDK releases include 17.0.21.1, 21.0.13.1, 25.0.5.1, and 27.0.1.1.
 
 ## What we found
 

@@ -2,7 +2,7 @@
 
 ## Risk to you
 
-A briefly compromised signing identity can remain usable after its certificate expires when artifacts or attestations are checked by vulnerable Sigstore verifiers. Update the signing and verification components you run. The coordinated fixes include Fulcio 1.10.2, sigstore-go 1.4.1, Cosign 3.1.6, sigstore-verify 0.17.0, and sigstore-python 4.6.0.
+If you rely on affected Sigstore components to verify artifacts or attestations, an attacker who briefly gained access to a trusted signing identity could produce signatures that still verify after the signing certificate expires. Update the issuers, logs, and verifiers you run to the fixed releases in the coordinated disclosure, including Fulcio 1.10.2, Rekor Tiles 2.4.6, sigstore-go 1.4.1, Cosign 3.1.6, sigstore-verify 0.17.0, or sigstore-python 4.6.0 as applicable.
 
 ## What we found
 
