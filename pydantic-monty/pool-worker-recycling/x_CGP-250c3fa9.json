@@ -1,0 +1,38 @@
+{
+ "schema_version": "1.9.3",
+ "id": "x_CGP-250c3fa9",
+ "modified": "2026-12-11T21:33:45Z",
+ "summary": "Pool workers lack a default recycling limit",
+ "details": "By default, Monty workers could serve checkouts for the entire lifetime of a pool. A slow leak could accumulate in the same worker. Monty 1.5.0 defaults to recycling workers after 1,000 checkouts as a defense-in-depth measure. Chainguard observed this default behavior in version 1.0.0. This entry documents the change as hardening.",
+ "affected": [],
+ "references": [
+  {
+   "type": "FIX",
+   "url": "https://github.com/pydantic/monty/pull/1189"
+  },
+  {
+   "type": "WEB",
+   "url": "https://github.com/pydantic/monty/releases/tag/v1.5.0"
+  },
+  {
+   "type": "ARTICLE",
+   "url": "https://www.chainguard.dev/unchained/inside-pydantic-montys-1-5-0-1-7-0-releases-14-hardening-fixes-from-chainguards-frontier-harness"
+  }
+ ],
+ "credits": [
+  {
+   "name": "Chainguard",
+   "type": "FINDER"
+  }
+ ],
+ "database_specific": {
+  "discovery": {
+   "tool": "Chainguard Harness",
+   "recorded_at": "2026-09-26T01:16:58Z"
+  },
+  "classification": "hardening",
+  "fixed_versions": [
+   "1.5.0"
+  ]
+ }
+}

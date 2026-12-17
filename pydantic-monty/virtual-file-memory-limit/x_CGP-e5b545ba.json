@@ -1,0 +1,52 @@
+{
+ "schema_version": "1.9.3",
+ "id": "x_CGP-e5b545ba",
+ "modified": "2026-12-11T21:33:45Z",
+ "summary": "Unbounded virtual file memory",
+ "details": "Sandboxed code with access to writable virtual files could exhaust host memory even when the sandbox had a memory limit. That could make the host service unavailable. Chainguard rated the finding High. Monty 1.5.0 added a shared byte limit for in-memory file contents. Chainguard confirmed the issue on version 1.0.0. The full affected range is unverified.",
+ "affected": [
+  {
+   "package": {
+    "ecosystem": "PyPI",
+    "name": "pydantic-monty",
+    "purl": "pkg:pypi/pydantic-monty"
+   },
+   "versions": [
+    "1.0.0"
+   ]
+  }
+ ],
+ "references": [
+  {
+   "type": "FIX",
+   "url": "https://github.com/pydantic/monty/pull/1188"
+  },
+  {
+   "type": "WEB",
+   "url": "https://github.com/pydantic/monty/releases/tag/v1.5.0"
+  },
+  {
+   "type": "ARTICLE",
+   "url": "https://www.chainguard.dev/unchained/inside-pydantic-montys-1-5-0-1-7-0-releases-14-hardening-fixes-from-chainguards-frontier-harness"
+  }
+ ],
+ "credits": [
+  {
+   "name": "Chainguard",
+   "type": "FINDER"
+  }
+ ],
+ "database_specific": {
+  "discovery": {
+   "tool": "Chainguard Harness",
+   "recorded_at": "2026-09-25T22:40:05Z"
+  },
+  "classification": "vulnerability",
+  "fixed_versions": [
+   "1.5.0"
+  ],
+  "cwe_ids": [
+   "CWE-770"
+  ]
+ }
+}

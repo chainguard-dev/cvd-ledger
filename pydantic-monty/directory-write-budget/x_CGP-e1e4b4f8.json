@@ -1,0 +1,52 @@
+{
+ "schema_version": "1.9.3",
+ "id": "x_CGP-e1e4b4f8",
+ "modified": "2026-12-11T21:33:45Z",
+ "summary": "Directory creation bypasses the mount budget",
+ "details": "When a mount had a write budget configured, Monty charged file writes against it but allowed new directories to consume filesystem resources outside that budget. Monty 1.5.0 checks the budget before creating directories and charges for each directory created. Chainguard confirmed the issue on version 1.0.0. The full affected range is unverified.",
+ "affected": [
+  {
+   "package": {
+    "ecosystem": "PyPI",
+    "name": "pydantic-monty",
+    "purl": "pkg:pypi/pydantic-monty"
+   },
+   "versions": [
+    "1.0.0"
+   ]
+  }
+ ],
+ "references": [
+  {
+   "type": "FIX",
+   "url": "https://github.com/pydantic/monty/pull/1187"
+  },
+  {
+   "type": "WEB",
+   "url": "https://github.com/pydantic/monty/releases/tag/v1.5.0"
+  },
+  {
+   "type": "ARTICLE",
+   "url": "https://www.chainguard.dev/unchained/inside-pydantic-montys-1-5-0-1-7-0-releases-14-hardening-fixes-from-chainguards-frontier-harness"
+  }
+ ],
+ "credits": [
+  {
+   "name": "Chainguard",
+   "type": "FINDER"
+  }
+ ],
+ "database_specific": {
+  "discovery": {
+   "tool": "Chainguard Harness",
+   "recorded_at": "2026-09-26T00:33:59Z"
+  },
+  "classification": "vulnerability",
+  "fixed_versions": [
+   "1.5.0"
+  ],
+  "cwe_ids": [
+   "CWE-770"
+  ]
+ }
+}

@@ -1,0 +1,130 @@
+{
+  "schema_version": "1.9.3",
+  "id": "x_CGP-baddie-6690085b",
+  "modified": "2026-12-17T19:20:39Z",
+  "aliases": [
+    "GHSA-2j42-fv92-333f"
+  ],
+  "summary": "Sigstore accepts small-order Ed25519 keys",
+  "details": "Affected Sigstore components accepted small-order Ed25519 keys and could accept signatures attributed to a previously controlled identity after its short-lived certificate expired. Update affected issuers and verifiers to the fixed releases listed in the coordinated disclosure.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "crates.io",
+        "name": "sigstore-verify"
+      },
+      "versions": [
+        "0.15.1"
+      ]
+    },
+    {
+      "package": {
+        "ecosystem": "Go",
+        "name": "github.com/sigstore/fulcio"
+      },
+      "versions": [
+        "1.10.1"
+      ]
+    },
+    {
+      "package": {
+        "ecosystem": "Go",
+        "name": "github.com/sigstore/rekor-tiles"
+      },
+      "versions": [
+        "2.2.1",
+        "2.3.0",
+        "2.4.0",
+        "2.4.1",
+        "2.4.2"
+      ]
+    },
+    {
+      "package": {
+        "ecosystem": "Go",
+        "name": "github.com/sigstore/sigstore-go"
+      },
+      "versions": [
+        "1.4.0"
+      ]
+    },
+    {
+      "package": {
+        "ecosystem": "Go",
+        "name": "github.com/sigstore/cosign/v3"
+      },
+      "versions": [
+        "3.1.4"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "name": "Chainguard",
+      "type": "FINDER"
+    }
+  ],
+  "database_specific": {
+    "cwe_ids": [
+      "CWE-347"
+    ],
+    "discovery": {
+      "tool": "Chainguard's vulnerability harness",
+      "found": "2026-11-21"
+    },
+    "fix_shipped": "2026-11-22",
+    "upstream_disclosed": "2026-12-02",
+    "affected_versions_status": "Confirmed examples. The full affected ranges were not established.",
+    "component_fixed_versions": {
+      "sigstore/sigstore": [
+        "1.11.4"
+      ],
+      "sigstore/fulcio": [
+        "1.10.2"
+      ],
+      "sigstore/sigstore-go": [
+        "1.4.1"
+      ],
+      "sigstore/rekor-tiles": [
+        "2.4.5",
+        "2.4.6"
+      ],
+      "sigstore/cosign": [
+        "3.1.5",
+        "3.1.6"
+      ],
+      "sigstore-verify": [
+        "0.17.0"
+      ],
+      "sigstore-python": [
+        "4.6.0"
+      ]
+    }
+  },
+  "references": [
+    {
+      "type": "ADVISORY",
+      "url": "https://github.com/sigstore/fulcio/security/advisories/GHSA-2j42-fv92-333f"
+    },
+    {
+      "type": "FIX",
+      "url": "https://github.com/sigstore/sigstore/commit/7ad6530c37d9ee23993421420cbcca659ecc9d45"
+    },
+    {
+      "type": "FIX",
+      "url": "https://github.com/sigstore/sigstore-rust/commit/8dbef15cabf52a7eaa173bd5673efe2f2a2a0bff"
+    },
+    {
+      "type": "FIX",
+      "url": "https://github.com/sigstore/sigstore-python/commit/58ce4af6641570b05e450452444fe9895f635cbc"
+    },
+    {
+      "type": "FIX",
+      "url": "https://github.com/sigstore/sigstore-python/commit/0d6398c5998993f12843d4b81591c262dd860c1f"
+    },
+    {
+      "type": "ARTICLE",
+      "url": "https://www.chainguard.dev/unchained/no-not-rsa-2048-the-small-order-ed25519-bug-that-made-sigstore-certificates-last-forever"
+    }
+  ]
+}

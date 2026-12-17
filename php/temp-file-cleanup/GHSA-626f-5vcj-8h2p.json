@@ -1,0 +1,59 @@
+{
+  "schema_version": "1.9.3",
+  "id": "GHSA-626f-5vcj-8h2p",
+  "modified": "2026-12-17T19:20:39Z",
+  "aliases": [
+    "CVE-2024-8928"
+  ],
+  "summary": "PHP request failures can leave temporary files behind",
+  "details": "PHP can leave temporary files on disk following certain failed requests and hard process exits. Repeated failures can deplete disk space or inodes. Upgrade to the corresponding fixed PHP release.",
+  "published": "2026-12-17T14:14:08Z",
+  "credits": [
+    {
+      "name": "mihailkirov",
+      "type": "FINDER"
+    }
+  ],
+  "severity": [
+    {
+      "type": "CVSS_V4",
+      "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N"
+    }
+  ],
+  "database_specific": {
+    "cwe_ids": [
+      "CWE-400",
+      "CWE-459"
+    ],
+    "affected_versions": [
+      "<8.2.37",
+      ">=8.3.0, <8.3.38",
+      ">=8.4.0, <8.4.29",
+      ">=8.5.0, <8.5.14",
+      ">=8.6.0, <8.6.1"
+    ],
+    "fixed_versions": [
+      "8.2.37",
+      "8.3.38",
+      "8.4.29",
+      "8.5.14",
+      "8.6.1"
+    ],
+    "upstream_disclosed": "2026-12-17",
+    "fix_shipped": "2026-12-17"
+  },
+  "references": [
+    {
+      "type": "ADVISORY",
+      "url": "https://github.com/php/php-src/security/advisories/GHSA-626f-5vcj-8h2p"
+    },
+    {
+      "type": "FIX",
+      "url": "https://github.com/php/php-src/commit/ee5a7466ff19ce7ca5ede52c631c5df4c9d37826"
+    },
+    {
+      "type": "WEB",
+      "url": "https://www.php.net/ChangeLog-8.php"
+    }
+  ]
+}

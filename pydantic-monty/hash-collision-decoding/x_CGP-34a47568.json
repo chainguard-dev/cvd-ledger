@@ -1,0 +1,52 @@
+{
+ "schema_version": "1.9.3",
+ "id": "x_CGP-34a47568",
+ "modified": "2026-12-11T21:33:45Z",
+ "summary": "Hash collisions stall host decoding",
+ "details": "Decoding sandboxed dictionaries or sets could take disproportionately long when their keys collided in the host runtime. In Python, this could hold the global interpreter lock and delay other work in the host process. Monty 1.7.0 limits the work spent resolving collisions. Chainguard confirmed the issue on version 1.0.0. The full affected range is unverified.",
+ "affected": [
+  {
+   "package": {
+    "ecosystem": "PyPI",
+    "name": "pydantic-monty",
+    "purl": "pkg:pypi/pydantic-monty"
+   },
+   "versions": [
+    "1.0.0"
+   ]
+  }
+ ],
+ "references": [
+  {
+   "type": "FIX",
+   "url": "https://github.com/pydantic/monty/pull/1309"
+  },
+  {
+   "type": "WEB",
+   "url": "https://github.com/pydantic/monty/releases/tag/v1.7.0"
+  },
+  {
+   "type": "ARTICLE",
+   "url": "https://www.chainguard.dev/unchained/inside-pydantic-montys-1-5-0-1-7-0-releases-14-hardening-fixes-from-chainguards-frontier-harness"
+  }
+ ],
+ "credits": [
+  {
+   "name": "Chainguard",
+   "type": "FINDER"
+  }
+ ],
+ "database_specific": {
+  "discovery": {
+   "tool": "Chainguard Harness",
+   "recorded_at": "2026-09-25T22:09:18Z"
+  },
+  "classification": "vulnerability",
+  "fixed_versions": [
+   "1.7.0"
+  ],
+  "cwe_ids": [
+   "CWE-407"
+  ]
+ }
+}
