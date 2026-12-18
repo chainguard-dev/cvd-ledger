@@ -1,0 +1,111 @@
+{
+  "schema_version": "1.9.3",
+  "id": "GHSA-6q26-x7jg-7f5v",
+  "modified": "2026-12-18T20:02:42Z",
+  "published": "2026-12-14T22:19:27Z",
+  "summary": "Form login sessions never expire",
+  "details": "With form authentication, including LDAP, the session token that Trino Gateway issued at login had no expiration, and every login of a user returned the same token. A leaked token stayed valid indefinitely, also after logout and after a password change. With OAuth 2.0 authentication, logout did not clear the session cookie. Trino Gateway 23 adds an issue time and an expiration to form login tokens, set by the authentication.form.sessionTimeout property, rejects tokens without an expiration, and clears the session cookie on logout.",
+  "severity": [
+    {
+      "type": "CVSS_V3",
+      "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:L/I:L/A:N"
+    }
+  ],
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "Maven",
+        "name": "io.trino.gateway:gateway-ha",
+        "purl": "pkg:maven/io.trino.gateway/gateway-ha"
+      },
+      "ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "0"
+            },
+            {
+              "fixed": "23"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "name": "Manfred Moser",
+      "contact": [
+        "https://github.com/mosabua"
+      ],
+      "type": "FINDER"
+    },
+    {
+      "name": "Sugata Ghosh",
+      "contact": [
+        "https://github.com/sug-ghosh"
+      ],
+      "type": "REMEDIATION_DEVELOPER"
+    }
+  ],
+  "database_specific": {
+    "cwe_ids": [
+      "CWE-613"
+    ],
+    "discovery": {
+      "tool": "Chainguard's vulnerability harness",
+      "target": "Trino Gateway 22",
+      "found": "Late October and early November 2026",
+      "reported": "Mid-November 2026, in a private report to the Trino Gateway maintainers"
+    },
+    "fixed_versions": [
+      "23"
+    ],
+    "component_fixed_versions": {
+      "trinodb/trino-gateway container image": [
+        "23"
+      ],
+      "trino-gateway Helm chart": [
+        "1.23.0"
+      ]
+    },
+    "affected_versions_status": "All releases before Trino Gateway 23 are affected, starting with the first release, Trino Gateway 3.",
+    "fix_shipped": "2026-12-14",
+    "upstream_disclosed": "2026-12-14"
+  },
+  "references": [
+    {
+      "type": "ADVISORY",
+      "url": "https://github.com/trinodb/trino-gateway/security/advisories/GHSA-6q26-x7jg-7f5v"
+    },
+    {
+      "type": "FIX",
+      "url": "https://github.com/trinodb/trino-gateway/pull/718"
+    },
+    {
+      "type": "FIX",
+      "url": "https://github.com/trinodb/trino-gateway/pull/1443"
+    },
+    {
+      "type": "WEB",
+      "url": "https://trinodb.github.io/trino-gateway/release-notes/#23"
+    },
+    {
+      "type": "WEB",
+      "url": "https://trinodb.github.io/trino-gateway/security/#formbasic-authentication"
+    },
+    {
+      "type": "ARTICLE",
+      "url": "https://trino.io/blog/2026/12/16/trino-gateway-23"
+    },
+    {
+      "type": "ARTICLE",
+      "url": "https://www.chainguard.dev/unchained/this-shit-is-hard-finding-and-fixing-vulnerabilities-with-frontier-ai"
+    },
+    {
+      "type": "WEB",
+      "url": "https://lnkd.in/p/g57WAYXX"
+    }
+  ]
+}

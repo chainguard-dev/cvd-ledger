@@ -1,0 +1,101 @@
+{
+  "schema_version": "1.9.3",
+  "id": "GHSA-8g9x-j7h6-q74h",
+  "modified": "2026-12-18T20:02:42Z",
+  "published": "2026-12-14T22:19:49Z",
+  "summary": "Session cookie overrides the Authorization header and allows cross-site requests",
+  "details": "With OAuth 2.0 authentication, the Trino Gateway web UI keeps the session token in a cookie. The cookie had no SameSite attribute, and Trino Gateway has no other protection against cross-site requests, so a website visited by a logged-in user could submit a form to Trino Gateway that carried that user's session. Such a request could add, change, activate, or deactivate a Trino cluster, including the URL that queries are routed to. The cookie also took precedence over the Authorization header with every authentication type. Trino Gateway 23 sets SameSite=Lax on the session cookie, and the Authorization header takes precedence over the cookie.",
+  "severity": [
+    {
+      "type": "CVSS_V3",
+      "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:N/I:H/A:H"
+    }
+  ],
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "Maven",
+        "name": "io.trino.gateway:gateway-ha",
+        "purl": "pkg:maven/io.trino.gateway/gateway-ha"
+      },
+      "ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "0"
+            },
+            {
+              "fixed": "23"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "name": "Manfred Moser",
+      "contact": [
+        "https://github.com/mosabua"
+      ],
+      "type": "FINDER"
+    }
+  ],
+  "database_specific": {
+    "cwe_ids": [
+      "CWE-352",
+      "CWE-1275"
+    ],
+    "discovery": {
+      "tool": "Chainguard's vulnerability harness",
+      "target": "Trino Gateway 22",
+      "found": "Late October and early November 2026",
+      "reported": "Mid-November 2026, in a private report to the Trino Gateway maintainers"
+    },
+    "fixed_versions": [
+      "23"
+    ],
+    "component_fixed_versions": {
+      "trinodb/trino-gateway container image": [
+        "23"
+      ],
+      "trino-gateway Helm chart": [
+        "1.23.0"
+      ]
+    },
+    "affected_versions_status": "All releases before Trino Gateway 23 are affected, starting with the first release, Trino Gateway 3.",
+    "fix_shipped": "2026-12-14",
+    "upstream_disclosed": "2026-12-14"
+  },
+  "references": [
+    {
+      "type": "ADVISORY",
+      "url": "https://github.com/trinodb/trino-gateway/security/advisories/GHSA-8g9x-j7h6-q74h"
+    },
+    {
+      "type": "FIX",
+      "url": "https://github.com/trinodb/trino-gateway/pull/1377"
+    },
+    {
+      "type": "FIX",
+      "url": "https://github.com/trinodb/trino-gateway/pull/1451"
+    },
+    {
+      "type": "WEB",
+      "url": "https://trinodb.github.io/trino-gateway/release-notes/#23"
+    },
+    {
+      "type": "ARTICLE",
+      "url": "https://trino.io/blog/2026/12/16/trino-gateway-23"
+    },
+    {
+      "type": "ARTICLE",
+      "url": "https://www.chainguard.dev/unchained/this-shit-is-hard-finding-and-fixing-vulnerabilities-with-frontier-ai"
+    },
+    {
+      "type": "WEB",
+      "url": "https://lnkd.in/p/g57WAYXX"
+    }
+  ]
+}
