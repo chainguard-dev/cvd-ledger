@@ -1,0 +1,101 @@
+{
+  "schema_version": "1.9.3",
+  "id": "GHSA-h9wx-w47w-c6fv",
+  "modified": "2026-12-18T20:02:42Z",
+  "published": "2026-12-14T22:20:08Z",
+  "summary": "Metrics and JMX endpoints are readable without authentication",
+  "details": "With authentication configured, Trino Gateway still served the metrics endpoint /metrics and the JMX endpoints under /v1/jmx to anyone. The JMX endpoints expose the JVM command line and system properties, the operating system user, file system paths, internal addresses, thread dumps, and the names and health of the registered Trino clusters. The endpoints are read-only. The same applied to resources of custom modules without a @RolesAllowed annotation. Trino Gateway 23 requires a user with the ADMIN or API role for these endpoints when authentication is configured.",
+  "severity": [
+    {
+      "type": "CVSS_V3",
+      "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N"
+    }
+  ],
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "Maven",
+        "name": "io.trino.gateway:gateway-ha",
+        "purl": "pkg:maven/io.trino.gateway/gateway-ha"
+      },
+      "ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "0"
+            },
+            {
+              "fixed": "23"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "name": "Manfred Moser",
+      "contact": [
+        "https://github.com/mosabua"
+      ],
+      "type": "FINDER"
+    }
+  ],
+  "database_specific": {
+    "cwe_ids": [
+      "CWE-200",
+      "CWE-306"
+    ],
+    "discovery": {
+      "tool": "Chainguard's vulnerability harness",
+      "target": "Trino Gateway 22",
+      "found": "Late October and early November 2026",
+      "reported": "Mid-November 2026, in a private report to the Trino Gateway maintainers"
+    },
+    "fixed_versions": [
+      "23"
+    ],
+    "component_fixed_versions": {
+      "trinodb/trino-gateway container image": [
+        "23"
+      ],
+      "trino-gateway Helm chart": [
+        "1.23.0"
+      ]
+    },
+    "affected_versions_status": "All releases before Trino Gateway 23 are listed as affected. The earliest affected release was not determined.",
+    "fix_shipped": "2026-12-14",
+    "upstream_disclosed": "2026-12-14"
+  },
+  "references": [
+    {
+      "type": "ADVISORY",
+      "url": "https://github.com/trinodb/trino-gateway/security/advisories/GHSA-h9wx-w47w-c6fv"
+    },
+    {
+      "type": "FIX",
+      "url": "https://github.com/trinodb/trino-gateway/pull/1450"
+    },
+    {
+      "type": "WEB",
+      "url": "https://trinodb.github.io/trino-gateway/release-notes/#23"
+    },
+    {
+      "type": "WEB",
+      "url": "https://trinodb.github.io/trino-gateway/operation/#monitoring"
+    },
+    {
+      "type": "ARTICLE",
+      "url": "https://trino.io/blog/2026/12/16/trino-gateway-23"
+    },
+    {
+      "type": "ARTICLE",
+      "url": "https://www.chainguard.dev/unchained/this-shit-is-hard-finding-and-fixing-vulnerabilities-with-frontier-ai"
+    },
+    {
+      "type": "WEB",
+      "url": "https://lnkd.in/p/g57WAYXX"
+    }
+  ]
+}

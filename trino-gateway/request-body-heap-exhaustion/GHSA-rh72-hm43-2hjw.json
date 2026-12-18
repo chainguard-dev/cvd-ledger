@@ -1,0 +1,108 @@
+{
+  "schema_version": "1.9.3",
+  "id": "GHSA-rh72-hm43-2hjw",
+  "modified": "2026-12-18T20:02:42Z",
+  "published": "2026-12-14T22:19:02Z",
+  "summary": "Unauthenticated request can exhaust the Trino Gateway heap",
+  "details": "A single request to the statement endpoint /v1/statement could exhaust the heap memory of Trino Gateway. The endpoint does not use Trino Gateway authentication, so anyone who can reach Trino Gateway could send the request. A compressed request body was decompressed and buffered in full before its size was checked, and a statement with deeply nested expressions exhausted memory in the request analyzer. Trino Gateway 23 rejects request bodies larger than proxyRequestConfiguration.requestSize, measured after decompression, and the request analyzer skips statements nested more than 1,000 levels deep.",
+  "severity": [
+    {
+      "type": "CVSS_V3",
+      "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+    }
+  ],
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "Maven",
+        "name": "io.trino.gateway:gateway-ha",
+        "purl": "pkg:maven/io.trino.gateway/gateway-ha"
+      },
+      "ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "0"
+            },
+            {
+              "fixed": "23"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "name": "Manfred Moser",
+      "contact": [
+        "https://github.com/mosabua"
+      ],
+      "type": "FINDER"
+    },
+    {
+      "name": "Dan Lorenc",
+      "contact": [
+        "https://github.com/dlorenc"
+      ],
+      "type": "FINDER"
+    }
+  ],
+  "database_specific": {
+    "cwe_ids": [
+      "CWE-409",
+      "CWE-770"
+    ],
+    "discovery": {
+      "tool": "Chainguard's vulnerability harness",
+      "target": "Trino Gateway 22",
+      "found": "Late October and early November 2026",
+      "reported": "Mid-November 2026, in a private report to the Trino Gateway maintainers"
+    },
+    "fixed_versions": [
+      "23"
+    ],
+    "component_fixed_versions": {
+      "trinodb/trino-gateway container image": [
+        "23"
+      ],
+      "trino-gateway Helm chart": [
+        "1.23.0"
+      ]
+    },
+    "affected_versions_status": "All releases before Trino Gateway 23 are listed as affected. The earliest affected release was not determined.",
+    "fix_shipped": "2026-12-14",
+    "upstream_disclosed": "2026-12-14"
+  },
+  "references": [
+    {
+      "type": "ADVISORY",
+      "url": "https://github.com/trinodb/trino-gateway/security/advisories/GHSA-rh72-hm43-2hjw"
+    },
+    {
+      "type": "FIX",
+      "url": "https://github.com/trinodb/trino-gateway/pull/1441"
+    },
+    {
+      "type": "WEB",
+      "url": "https://trinodb.github.io/trino-gateway/release-notes/#23"
+    },
+    {
+      "type": "WEB",
+      "url": "https://trinodb.github.io/trino-gateway/installation/#configure-the-maximum-request-size"
+    },
+    {
+      "type": "ARTICLE",
+      "url": "https://trino.io/blog/2026/12/16/trino-gateway-23"
+    },
+    {
+      "type": "ARTICLE",
+      "url": "https://www.chainguard.dev/unchained/this-shit-is-hard-finding-and-fixing-vulnerabilities-with-frontier-ai"
+    },
+    {
+      "type": "WEB",
+      "url": "https://lnkd.in/p/g57WAYXX"
+    }
+  ]
+}
